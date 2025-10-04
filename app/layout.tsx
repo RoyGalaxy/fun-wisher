@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montez, Montserrat, Outfit } from 'next/font/google';
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+export const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['400', '700'], // Specify the weights you need
+  variable: '--font-montserrat', // Define a CSS variable name
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+export const montez = Montez({
+  subsets: ['latin'],
+  weight: ['400'], // Specify the weights you need
+  variable: '--font-montez', // Define a CSS variable name
 });
+
+export const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-outift'
+})
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${montserrat.className} antialiased`}
       >
         {children}
       </body>
