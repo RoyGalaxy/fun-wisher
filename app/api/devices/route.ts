@@ -1,14 +1,21 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
+import { Document, WithId } from "mongodb";
+
+interface DeviceDoc extends Document {
+  _id: string;
+  device: string;
+  count: number;
+}
 
 export async function GET(req: Request) {
   try {
     const client = await clientPromise;
     const db = client.db("myDatabase"); // replace with your DB name
-    const collection = db.collection("devices");
+    const collection = db.collection<DeviceDoc>("devices");
 
     const userAgent = req.headers.get("user-agent") || "Unknown";
-    
+
     // Extract OS & Browser (simple detection)
     const osMatch = userAgent.match(/\(([^)]+)\)/);
     const os = osMatch ? osMatch[1].split(";")[0] : "Unknown OS";
@@ -18,9 +25,8 @@ export async function GET(req: Request) {
 
     const deviceId = `${os} ${browser}`; // unique per OS + browser
 
-    // Increment or create record
     const result = await collection.findOneAndUpdate(
-      { _id: deviceId as any },
+      { _id: deviceId }, // string _id, valid for this collection
       {
         $set: { device: deviceId },
         $inc: { count: 1 },
@@ -28,7 +34,7 @@ export async function GET(req: Request) {
       { upsert: true, returnDocument: "after" }
     );
 
-    if(!result) return NextResponse.json({ error: "Device not found" }, { status: 404 });
+    if(!result) return NextResponse.json({ error: "Device does not exists" }, { status: 404 });
 
     return NextResponse.json({
       device: deviceId,
