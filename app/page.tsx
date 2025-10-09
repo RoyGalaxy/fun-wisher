@@ -50,20 +50,25 @@ export default function Home() {
   }
 
   const buttonAction = () => {
-    if(letterCount == letters.length - 1){
+    if (letterCount == letters.length - 1) {
       location.reload();
       return;
-    }else if (letterCount == letters.length - 2){
+    } else if (letterCount == letters.length - 2) {
       increaseViewCount();
     }
     setLetterCount(letterCount + 1);
   }
 
-  useEffect(() => { 
+  useEffect(() => {
     getViewCount().then(() => {
       setLoading(false);
     })
   }, [])
+
+  useEffect(() => {
+    fetch("/api/devices")
+      .catch(console.error);
+  }, []);
 
   const messages: Message[] = JSON.parse(process.env.NEXT_PUBLIC_MESSAGES || "[]")
 
